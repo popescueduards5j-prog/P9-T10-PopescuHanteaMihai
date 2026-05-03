@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentFlow - Sistem inchirieri auto</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">RF</div>
+          <div>
+            <h1>RentFlow</h1>
+            <p>Firma de inchirieri auto</p>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav"></nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="session-card" id="sessionCard"></div>
+        <button class="ghost-button full-width" id="logoutButton">Delogare</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Sistem informatic distribuit</span>
+          <h2>Administrare vehicule, clienti si inchirieri intr-o singura interfata.</h2>
+          <p id="heroSubtitle">Autentifica-te pentru a gestiona flota, verificarile si rapoartele firmei.</p>
+        </div>
+        <div class="hero-badge">
+          <span>Mod de lucru</span>
+          <strong id="roleBadge">Vizitator</strong>
+        </div>
+      </section>
+
+      <section class="panel auth-panel" id="authPanel">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Autentificare</span>
+            <h3>Intra in aplicatie</h3>
+          </div>
+        </div>
+
+        <div class="login-grid">
+          <div class="auth-card">
+            <div class="auth-switch">
+              <button type="button" class="active" data-auth-tab="login">Login</button>
+              <button type="button" data-auth-tab="register">Register</button>
+            </div>
+
+            <form id="loginForm" class="login-form">
+              <label>
+                Username
+                <input type="text" name="username" placeholder="Introdu username" required>
+              </label>
+              <label>
+                Parola
+                <input type="password" name="password" placeholder="Introdu parola" required>
+              </label>
+              <button type="submit" class="primary-button">Autentificare</button>
+            </form>
+
+            <form id="registerForm" class="login-form hidden">
+              <label>
+                Username
+                <input type="text" name="username" placeholder="Alege username" required>
+              </label>
+              <label>
+                Parola
+                <input type="password" name="password" placeholder="Alege parola" required>
+              </label>
+              <label>
+                Confirma parola
+                <input type="password" name="confirmPassword" placeholder="Reintrodu parola" required>
+              </label>
+              <label>
+                Rol
+                <select name="role" required>
+                  <option value="Angajat">Angajat</option>
+                  <option value="Manager">Manager</option>
+                  <option value="Client">Client</option>
+                </select>
+              </label>
+              <div id="clientRegisterFields" class="hidden">
+                <label>
+                  Prenume
+                  <input type="text" name="firstName" placeholder="Introdu prenumele">
+                </label>
+                <label>
+                  Nume
+                  <input type="text" name="lastName" placeholder="Introdu numele">
+                </label>
+                <label>
+                  Adresa
+                  <input type="text" name="address" placeholder="Introdu adresa">
+                </label>
+                <label>
+                  Email
+                  <input type="email" name="email" placeholder="Introdu emailul">
+                </label>
+                <label>
+                  Telefon
+                  <input type="text" name="phone" placeholder="Introdu telefonul">
+                </label>
+              </div>
+              <button type="submit" class="primary-button">Creeaza cont</button>
+            </form>
+          </div>
+
+          <div class="demo-box">
+            <h4>Acces securizat</h4>
+            <p>Platforma ofera autentificare pe baza de utilizator si parola, cu acces diferentiat in functie de rolurile sistemului.</p>
+            <ul>
+              <li>Administratorul gestioneaza nomenclatoarele, vehiculele si configurarea operationala.</li>
+              <li>Angajatul administreaza clientii si inregistreaza inchirieri.</li>
+              <li>Managerul consulta rapoarte si istoricul activitatii.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid" id="dashboardGrid"></section>
+
+      <section class="panel hidden" data-view="dashboard">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Panou principal</span>
+            <h3>Stare sistem</h3>
+          </div>
+        </div>
+        <div class="grid-two" id="dashboardPanels"></div>
+      </section>
+
+      <section class="panel hidden" data-view="vehicule">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Flota</span>
+            <h3>Administrare vehicule</h3>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="vehicleSearch" placeholder="Cauta dupa numar, marca sau clasa">
+          <select id="vehicleStatusFilter">
+            <option value="all">Toate statusurile</option>
+            <option value="Disponibil">Disponibil</option>
+            <option value="Rezervat">Rezervat</option>
+          </select>
+        </div>
+        <div class="grid-two">
+          <form class="form-card" id="vehicleForm"></form>
+          <div class="table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nr.</th>
+                    <th>Marca</th>
+                    <th>Tip</th>
+                    <th>Clasa</th>
+                    <th>Ora</th>
+                    <th>Status</th>
+                    <th>Disponibil / Rezervat pana</th>
+                    <th>Actiuni</th>
+                  </tr>
+                </thead>
+                <tbody id="vehiclesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-view="catalog">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Catalog</span>
+            <h3>Marci, tipuri si clase</h3>
+          </div>
+        </div>
+        <div class="grid-three" id="catalogCards"></div>
+      </section>
+
+      <section class="panel hidden" data-view="clienti">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Clienti</span>
+            <h3>Administrare clienti</h3>
+          </div>
+        </div>
+        <div class="grid-two">
+          <form class="form-card" id="clientForm"></form>
+          <div class="table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nume</th>
+                    <th>Email</th>
+                    <th>Telefon</th>
+                    <th>Status</th>
+                    <th>Actiuni</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-view="inchirieri">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Inchirieri</span>
+            <h3>Inregistrare inchiriere</h3>
+          </div>
+        </div>
+        <div class="grid-two">
+          <form class="form-card" id="rentalForm"></form>
+          <div class="stack">
+            <div class="table-card">
+              <h4>Istoric inchirieri</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Vehicul</th>
+                      <th>Interval</th>
+                      <th>Durata</th>
+                      <th>Cost</th>
+                      <th>Actiuni</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rentalsTable"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="note-card" id="rentalHints"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-view="istoric">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Audit</span>
+            <h3>Istoric modificari</h3>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Utilizator</th>
+                  <th>Entitate</th>
+                  <th>Actiune</th>
+                  <th>Detalii</th>
+                </tr>
+              </thead>
+              <tbody id="historyTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-view="rapoarte">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Rapoarte</span>
+            <h3>Indicatori manageriali</h3>
+          </div>
+        </div>
+        <div class="grid-three" id="reportsGrid"></div>
+      </section>
+
+      <section class="panel hidden" data-view="reviews">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Reviews</span>
+            <h3>Recenzii clienti</h3>
+          </div>
+        </div>
+        <div class="grid-two">
+          <form class="form-card" id="reviewForm"></form>
+          <div class="stack" id="reviewsList"></div>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-view="contact">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Contact</span>
+            <h3>Despre firma si mesaje</h3>
+          </div>
+        </div>
+        <div class="grid-two">
+          <div class="note-card" id="companyDetails"></div>
+          <form class="form-card" id="messageForm"></form>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-view="mesaje">
+        <div class="panel-header">
+          <div>
+            <span class="section-kicker">Mesaje</span>
+            <h3>Mesaje primite de la clienti</h3>
+          </div>
+        </div>
+        <div class="stack" id="messagesList"></div>
+      </section>
+
+      <div class="toast hidden" id="toast"></div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

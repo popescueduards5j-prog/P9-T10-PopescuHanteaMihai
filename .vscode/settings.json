@@ -1,0 +1,15 @@
+{
+  "files.exclude": {
+    "**/.git": true,
+    "**/node_modules": true,
+    "**/backups": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/backups": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/backups/**": true
+  }
+}
