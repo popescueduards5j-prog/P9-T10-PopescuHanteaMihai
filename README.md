@@ -1,4 +1,6 @@
-# RentFlow - sistem web pentru inchirieri auto
+# P9-T10-PopescuHanteaMihai
+
+## RentFlow - sistem web pentru inchirieri auto
 
 ## Echipa
 
@@ -69,7 +71,7 @@ Conturile de `Client` se pot crea din interfata de register si sunt stocate in b
 - `database/backup.sh` - script pentru backup SQL
 - `docs/` - documente de proiect: cerinte, diagrame, prezentare si materiale de testare
 - `.env.example` - configurare conexiune DB
-- `.vscode/settings.json` - ascunde `node_modules` si backup-urile din VS Code
+- `.vscode/settings.json` - setari locale editor
 - `.gitignore` - exclude fisiere generate local
 
 ## Observatii
