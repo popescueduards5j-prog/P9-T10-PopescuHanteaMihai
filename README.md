@@ -72,6 +72,14 @@ Conturile de `Client` se pot crea din interfata de register si sunt stocate in b
 - `.vscode/settings.json` - ascunde `node_modules` si backup-urile din VS Code
 - `.gitignore` - exclude fisiere generate local
 
+## Organizare repository
+
+- `main` - versiunea stabila a proiectului
+- `develop` - branch-ul de integrare pentru dezvoltare
+- `feature/*` - branch-uri folosite pentru functionalitati si actualizari punctuale de documentatie
+
+Pentru predare, folderul `docs/` centralizeaza materialele cerute: cerinte, diagrame, testare si prezentare.
+
 ## Observatii
 
 - Parolele utilizatorilor sunt stocate criptat in baza de date folosind `pbkdf2`.
