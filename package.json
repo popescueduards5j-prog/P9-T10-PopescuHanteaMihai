@@ -1,0 +1,13 @@
+{
+  "name": "rentflow",
+  "version": "1.0.0",
+  "description": "Aplicatie web pentru sistemul de inchirieri auto cu PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check src/server.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}
